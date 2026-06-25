@@ -1,0 +1,13 @@
+print("Hello Siri")
+print("I am good")
+print("How are you?")
+print(3)
+
+
+#don't be panic chhinta nai kr latter smjavshe if statement 
+
+# if(a>3):
+#     statement1
+#     statement3
+# statement2
+
