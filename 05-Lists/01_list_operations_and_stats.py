@@ -4,16 +4,22 @@ Level: Beginner
 Author: Nirav Vala
 
 Sample Input -> Output:
-    compute_stats([10, 20, 30, 40]) -> {'min': 10, 'max': 40, 'mean': 25.0, 'median': 25.0}
+    compute_stats([10, 20, 30, 40])
+        -> {'min': 10.0, 'max': 40.0, 'sum': 100.0, 'mean': 25.0, 'median': 25.0}
     safe_get([1, 2, 3], 5, default=-1) -> -1
 """
 
+import math
 from typing import Optional, Sequence, TypeVar
 
 T = TypeVar("T")
 
 
-def safe_get(items: Sequence[T], index: int, default: Optional[T] = None) -> Optional[T]:
+def safe_get(
+    items: Sequence[T],
+    index: int,
+    default: Optional[T] = None,
+) -> Optional[T]:
     """Return items[index] if in bounds (including negative indices), else default."""
     if -len(items) <= index < len(items):
         return items[index]
@@ -27,6 +33,8 @@ def compute_stats(numbers: list[float]) -> dict[str, float]:
     for val in numbers:
         if isinstance(val, bool) or not isinstance(val, (int, float)):
             raise TypeError("all elements must be numeric")
+        if not math.isfinite(val):
+            raise ValueError(f"all elements must be finite: {val}")
 
     ordered = sorted(numbers)
     n = len(ordered)

@@ -47,6 +47,8 @@ def multiply_matrices(a: Matrix, b: Matrix) -> Matrix:
 
 def max_subarray_sum_k(numbers: list[float], k: int) -> float:
     """Compute the maximum sum of any contiguous subarray of length k in O(n)."""
+    if isinstance(k, bool) or not isinstance(k, int):
+        raise TypeError("k must be an integer")
     if k < 1 or k > len(numbers):
         raise ValueError("k must satisfy 1 <= k <= len(numbers)")
 

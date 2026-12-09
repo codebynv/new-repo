@@ -36,7 +36,10 @@ def invert_mapping(mapping: dict[K, V]) -> dict[V, list[K]]:
     return dict(inverted)
 
 
-def group_by_key(records: list[dict[str, str]], key_field: str) -> dict[str, list[dict[str, str]]]:
+def group_by_key(
+    records: list[dict[str, str]],
+    key_field: str,
+) -> dict[str, list[dict[str, str]]]:
     """Group a list of dictionaries by a required string field."""
     grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
     for record in records:

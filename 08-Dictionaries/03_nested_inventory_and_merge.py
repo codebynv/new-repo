@@ -36,10 +36,14 @@ def adjust_stock(
     if sku not in inventory:
         raise KeyError(f"Unknown SKU: {sku}")
 
+    if isinstance(delta, bool) or not isinstance(delta, int):
+        raise TypeError("delta must be an integer")
     current_qty = int(inventory[sku]["qty"])
     new_qty = current_qty + delta
     if new_qty < 0:
-        raise ValueError(f"Insufficient stock for {sku}: have {current_qty}, delta {delta}")
+        raise ValueError(
+            f"Insufficient stock for {sku}: have {current_qty}, delta {delta}"
+        )
 
     inventory[sku]["qty"] = new_qty
     return new_qty
@@ -53,7 +57,10 @@ def inventory_valuation(inventory: dict[str, dict[str, float]]) -> float:
     )
 
 
-def low_stock_skus(inventory: dict[str, dict[str, float]], threshold: int = 5) -> list[str]:
+def low_stock_skus(
+    inventory: dict[str, dict[str, float]],
+    threshold: int = 5,
+) -> list[str]:
     """Return sorted SKUs whose quantity is at or below `threshold`."""
     return sorted(
         sku for sku, details in inventory.items() if details["qty"] <= threshold

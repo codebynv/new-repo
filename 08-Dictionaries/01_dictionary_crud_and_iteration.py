@@ -12,7 +12,11 @@ Sample Output:
 from typing import Optional
 
 
-def safe_lookup(mapping: dict[str, int], key: str, default: Optional[int] = None) -> Optional[int]:
+def safe_lookup(
+    mapping: dict[str, int],
+    key: str,
+    default: Optional[int] = None,
+) -> Optional[int]:
     """Retrieve a value from a dictionary without raising KeyError."""
     return mapping.get(key, default)
 
@@ -22,6 +26,8 @@ def upsert_score(gradebook: dict[str, int], student: str, score: int) -> None:
     cleaned_name = student.strip()
     if not cleaned_name:
         raise ValueError("student name cannot be empty")
+    if isinstance(score, bool) or not isinstance(score, int):
+        raise TypeError("score must be an integer")
     if not 0 <= score <= 100:
         raise ValueError("score must be between 0 and 100")
     gradebook[cleaned_name] = score

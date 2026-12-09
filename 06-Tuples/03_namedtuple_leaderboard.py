@@ -29,6 +29,10 @@ def rank_leaderboard(entries: list[PlayerScore]) -> list[tuple[int, PlayerScore]
         return []
 
     for entry in entries:
+        if not entry.name.strip():
+            raise ValueError(f"Player name cannot be empty: {entry}")
+        if isinstance(entry.points, bool) or isinstance(entry.duration_sec, bool):
+            raise TypeError(f"Invalid boolean field in score entry: {entry}")
         if entry.points < 0 or entry.duration_sec <= 0:
             raise ValueError(f"Invalid score entry: {entry}")
 
@@ -66,7 +70,10 @@ def main() -> None:
     ]
 
     for rank, player in board:
-        print(f"#{rank} {player.name:<6} - {player.points} pts ({player.duration_sec}s)")
+        print(
+            f"#{rank} {player.name:<6} - "
+            f"{player.points} pts ({player.duration_sec}s)"
+        )
 
 
 if __name__ == "__main__":
