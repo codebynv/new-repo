@@ -35,10 +35,16 @@ def load_config(path: Path) -> dict[str, Any]:
     if not isinstance(raw_data, dict):
         return config
 
-    if isinstance(raw_data.get("theme"), str) and raw_data["theme"] in {"light", "dark"}:
-        config["theme"] = raw_data["theme"]
-    if isinstance(raw_data.get("max_retries"), int) and raw_data["max_retries"] >= 0:
-        config["max_retries"] = raw_data["max_retries"]
+    theme = raw_data.get("theme")
+    if isinstance(theme, str) and theme in {"light", "dark"}:
+        config["theme"] = theme
+    max_retries = raw_data.get("max_retries")
+    if (
+        isinstance(max_retries, int)
+        and not isinstance(max_retries, bool)
+        and max_retries >= 0
+    ):
+        config["max_retries"] = max_retries
     if isinstance(raw_data.get("auto_save"), bool):
         config["auto_save"] = raw_data["auto_save"]
     return config
@@ -48,7 +54,12 @@ def save_config(path: Path, config: dict[str, Any]) -> None:
     """Validate and atomically write JSON configuration to disk."""
     if config.get("theme") not in {"light", "dark"}:
         raise ValueError("theme must be 'light' or 'dark'")
-    if not isinstance(config.get("max_retries"), int) or config["max_retries"] < 0:
+    max_retries = config.get("max_retries")
+    if (
+        isinstance(max_retries, bool)
+        or not isinstance(max_retries, int)
+        or max_retries < 0
+    ):
         raise ValueError("max_retries must be a non-negative integer")
 
     path.parent.mkdir(parents=True, exist_ok=True)

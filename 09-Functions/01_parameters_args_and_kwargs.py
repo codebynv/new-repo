@@ -9,6 +9,7 @@ Sample Input -> Output:
 """
 
 from typing import Optional
+import math
 
 
 def append_log(entry: str, logs: Optional[list[str]] = None) -> list[str]:
@@ -28,18 +29,27 @@ def calculate_total(
     """Calculate total price from variadic line items with discount and tax."""
     if not prices:
         return 0.0
-    if any(p < 0 for p in prices):
-        raise ValueError("Item prices cannot be negative")
-    if not 0.0 <= discount <= 1.0:
-        raise ValueError("discount must be in [0.0, 1.0]")
-    if tax < 0.0:
-        raise ValueError("tax cannot be negative")
+    for val in prices:
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            raise TypeError("Item prices must be numeric")
+        if not math.isfinite(val) or val < 0:
+            raise ValueError("Item prices cannot be negative or non-finite")
+    if isinstance(discount, bool) or not math.isfinite(discount) or not 0.0 <= discount <= 1.0:
+        raise ValueError("discount must be finite and in [0.0, 1.0]")
+    if isinstance(tax, bool) or not math.isfinite(tax) or tax < 0.0:
+        raise ValueError("tax must be finite and non-negative")
 
     subtotal = sum(prices) * (1.0 - discount)
     return round(subtotal * (1.0 + tax), 2)
 
 
-def build_user_profile(username: str, /, *, role: str = "member", **extra: str) -> dict[str, str]:
+def build_user_profile(
+    username: str,
+    /,
+    *,
+    role: str = "member",
+    **extra: str,
+) -> dict[str, str]:
     """Combine positional-only, keyword-only, and arbitrary keyword metadata."""
     if not username.strip():
         raise ValueError("username cannot be empty")

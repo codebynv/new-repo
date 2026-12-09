@@ -9,6 +9,9 @@ Sample Output:
 """
 
 
+import math
+
+
 class BankAccount:
     """Represents a simple bank account with invariant checks."""
 
@@ -18,8 +21,12 @@ class BankAccount:
         cleaned_owner = owner.strip()
         if not cleaned_owner:
             raise ValueError("owner name cannot be empty")
-        if initial_balance < 0:
-            raise ValueError("initial_balance cannot be negative")
+        if isinstance(initial_balance, bool) or not isinstance(
+            initial_balance, (int, float)
+        ):
+            raise TypeError("initial_balance must be numeric")
+        if not math.isfinite(initial_balance) or initial_balance < 0:
+            raise ValueError("initial_balance must be finite and non-negative")
 
         self.owner = cleaned_owner
         self._balance = float(initial_balance)
@@ -30,22 +37,29 @@ class BankAccount:
         """Read-only current account balance."""
         return self._balance
 
+    @staticmethod
+    def _validate_positive_amount(amount: float, action: str) -> float:
+        """Ensure monetary transaction amounts are finite positive numbers."""
+        if isinstance(amount, bool) or not isinstance(amount, (int, float)):
+            raise TypeError(f"{action} amount must be numeric")
+        if not math.isfinite(amount) or amount <= 0:
+            raise ValueError(f"{action} amount must be finite and positive")
+        return float(amount)
+
     def deposit(self, amount: float) -> float:
         """Add a positive amount to the account and return new balance."""
-        if amount <= 0:
-            raise ValueError("deposit amount must be positive")
-        self._balance += amount
-        self._transactions.append(f"DEPOSIT:+{amount:.2f}")
+        valid_amount = self._validate_positive_amount(amount, "deposit")
+        self._balance += valid_amount
+        self._transactions.append(f"DEPOSIT:+{valid_amount:.2f}")
         return self._balance
 
     def withdraw(self, amount: float) -> float:
         """Subtract a positive amount if sufficient funds exist."""
-        if amount <= 0:
-            raise ValueError("withdrawal amount must be positive")
-        if amount > self._balance:
+        valid_amount = self._validate_positive_amount(amount, "withdrawal")
+        if valid_amount > self._balance:
             raise ValueError("insufficient funds")
-        self._balance -= amount
-        self._transactions.append(f"WITHDRAW:-{amount:.2f}")
+        self._balance -= valid_amount
+        self._transactions.append(f"WITHDRAW:-{valid_amount:.2f}")
         return self._balance
 
     def transfer_to(self, recipient: "BankAccount", amount: float) -> None:

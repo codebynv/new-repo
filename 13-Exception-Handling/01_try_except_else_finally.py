@@ -39,7 +39,11 @@ def main() -> None:
     zero_res = parse_and_divide("20", "0")
     bad_res = parse_and_divide("abc", "2")
 
-    assert ok_res == {"status": "ok", "result": 5.0, "events": ["try", "else", "finally"]}
+    assert ok_res == {
+        "status": "ok",
+        "result": 5.0,
+        "events": ["try", "else", "finally"],
+    }
     assert zero_res["error"] == "Cannot divide by zero"
     assert zero_res["events"] == ["try", "except", "finally"]
     assert bad_res["error"] == "Invalid numeric input"

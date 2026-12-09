@@ -17,6 +17,8 @@ class LRUCache:
     """Least-Recently-Used cache supporting O(1) average get and put."""
 
     def __init__(self, capacity: int) -> None:
+        if isinstance(capacity, bool) or not isinstance(capacity, int):
+            raise TypeError("capacity must be an integer")
         if capacity < 1:
             raise ValueError("capacity must be >= 1")
         self.capacity = capacity
@@ -42,7 +44,7 @@ def dijkstra_shortest_paths(
     graph: dict[str, list[tuple[str, int]]],
     source: str,
 ) -> dict[str, int]:
-    """Compute shortest path distances from `source` in a non-negative weighted graph."""
+    """Compute shortest path distances from `source` for non-negative weights."""
     if source not in graph:
         raise KeyError(f"Unknown source node: {source}")
 

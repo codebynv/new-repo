@@ -39,9 +39,11 @@ class SalariedEmployee(Employee):
 
     @property
     def annual_salary(self) -> float:
+        """Return annual salary."""
         return self._annual_salary
 
     def monthly_pay(self) -> float:
+        """Compute fixed monthly pay."""
         return round(self._annual_salary / 12.0, 2)
 
 
@@ -62,9 +64,12 @@ class HourlyEmployee(Employee):
         self.hours_worked = float(hours_worked)
 
     def monthly_pay(self) -> float:
+        """Compute monthly pay with 1.5x overtime above 160 hours."""
         regular_hours = min(self.hours_worked, 160.0)
         overtime_hours = max(0.0, self.hours_worked - 160.0)
-        pay = (regular_hours * self.hourly_rate) + (overtime_hours * self.hourly_rate * 1.5)
+        pay = (regular_hours * self.hourly_rate) + (
+            overtime_hours * self.hourly_rate * 1.5
+        )
         return round(pay, 2)
 
 

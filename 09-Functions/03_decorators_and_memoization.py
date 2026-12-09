@@ -21,7 +21,9 @@ def validate_positive(func: F) -> F:
     def wrapper(*args: Any, **kwargs: Any) -> Any:
         for arg in args:
             if isinstance(arg, (int, float)) and not isinstance(arg, bool) and arg <= 0:
-                raise ValueError(f"Arguments to {func.__name__} must be positive: got {arg}")
+                raise ValueError(
+                    f"Arguments to {func.__name__} must be positive: got {arg}"
+                )
         return func(*args, **kwargs)
 
     return wrapper  # type: ignore[return-value]
@@ -58,7 +60,8 @@ def measure_time(func: F) -> F:
         try:
             return func(*args, **kwargs)
         finally:
-            wrapper.last_ms = (time.perf_counter() - start) * 1000.0  # type: ignore[attr-defined]
+            elapsed = (time.perf_counter() - start) * 1000.0
+            wrapper.last_ms = elapsed  # type: ignore[attr-defined]
 
     wrapper.last_ms = 0.0  # type: ignore[attr-defined]
     return wrapper  # type: ignore[return-value]
@@ -74,6 +77,8 @@ def compound_interest(principal: float, rate: float, years: int) -> float:
 @lru_cache(maxsize=128)
 def fibonacci_memo(n: int) -> int:
     """Compute nth Fibonacci number using built-in LRU memoization."""
+    if isinstance(n, bool) or not isinstance(n, int):
+        raise TypeError("n must be an integer")
     if n < 0:
         raise ValueError("n cannot be negative")
     if n < 2:

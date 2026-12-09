@@ -5,7 +5,7 @@ Author: Nirav Vala
 
 Sample Output:
     Resource 'db-conn' closed cleanly even after failure
-    Batch summary: succeeded=[2.0, 5.0], failed=['0: division by zero', 'bad: invalid literal']
+    Batch summary: succeeded=[2.0, 5.0], failed=[...]
 """
 
 from contextlib import contextmanager
