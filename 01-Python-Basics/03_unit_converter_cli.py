@@ -9,6 +9,8 @@ Sample Input -> Output:
     convert_mass(2.5, "kg", "g") -> 2500.0
 """
 
+import math
+
 LENGTH_TO_METERS: dict[str, float] = {
     "mm": 0.001,
     "cm": 0.01,
@@ -30,12 +32,23 @@ MASS_TO_GRAMS: dict[str, float] = {
 ABSOLUTE_ZERO_C = -273.15
 
 
+def _validate_finite_number(value: float, label: str = "value") -> float:
+    """Ensure `value` is a finite int or float (rejecting bool, NaN, and Inf)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"{label} must be numeric")
+    if not math.isfinite(value):
+        raise ValueError(f"{label} must be finite: {value}")
+    return float(value)
+
+
 def convert_temperature(value: float, from_unit: str, to_unit: str) -> float:
     """Convert temperature between Celsius (C), Fahrenheit (F), and Kelvin (K).
 
     Raises:
-        ValueError: If units are unsupported or temperature is below absolute zero.
+        TypeError: If value is not numeric or is a bool.
+        ValueError: If units are unsupported, value is non-finite, or < 0 K.
     """
+    numeric_value = _validate_finite_number(value, "temperature")
     src = from_unit.strip().upper()
     dst = to_unit.strip().upper()
     valid_units = {"C", "F", "K"}
@@ -44,11 +57,11 @@ def convert_temperature(value: float, from_unit: str, to_unit: str) -> float:
         raise ValueError(f"Unsupported temperature unit: {from_unit} -> {to_unit}")
 
     if src == "C":
-        celsius = value
+        celsius = numeric_value
     elif src == "F":
-        celsius = (value - 32.0) * 5.0 / 9.0
+        celsius = (numeric_value - 32.0) * 5.0 / 9.0
     else:
-        celsius = value - 273.15
+        celsius = numeric_value - 273.15
 
     if celsius < ABSOLUTE_ZERO_C - 1e-9:
         raise ValueError("Temperature cannot be below absolute zero")
@@ -68,7 +81,8 @@ def _convert_linear(
     category: str,
 ) -> float:
     """Convert non-negative quantities using a base-unit factor table."""
-    if value < 0:
+    numeric_value = _validate_finite_number(value, category)
+    if numeric_value < 0:
         raise ValueError(f"{category} cannot be negative: {value}")
 
     src = from_unit.strip().lower()
@@ -76,7 +90,7 @@ def _convert_linear(
     if src not in factors or dst not in factors:
         raise ValueError(f"Unsupported {category} unit: {from_unit} -> {to_unit}")
 
-    base_value = value * factors[src]
+    base_value = numeric_value * factors[src]
     return base_value / factors[dst]
 
 

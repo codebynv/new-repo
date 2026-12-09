@@ -8,6 +8,7 @@ Sample Input -> Output:
     calculate_progressive_tax(85000) -> 12500.0
 """
 
+import math
 from typing import Tuple
 
 TAX_BRACKETS: tuple[tuple[float, float], ...] = (
@@ -47,6 +48,8 @@ def calculate_progressive_tax(income: float) -> float:
     """
     if isinstance(income, bool) or not isinstance(income, (int, float)):
         raise TypeError("income must be numeric")
+    if not math.isfinite(income):
+        raise ValueError("income must be finite")
     if income < 0:
         raise ValueError("income cannot be negative")
 

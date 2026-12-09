@@ -63,7 +63,8 @@ def main() -> None:
     assert encoded == "Khoor, Zruog!"
     assert decoded == "Hello, World!"
 
-    print("Palindrome check ('Panama'):", is_palindrome("A man, a plan, a canal: Panama"))
+    panama_ok = is_palindrome("A man, a plan, a canal: Panama")
+    print("Palindrome check ('Panama'):", panama_ok)
     print("Anagram check ('Listen'/'Silent'):", are_anagrams("Listen", "Silent"))
     print(f"Caesar(+3): {encoded} -> Decoded: {decoded}")
 

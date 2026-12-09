@@ -30,8 +30,16 @@ def is_prime(n: int) -> bool:
     return True
 
 
+def _require_int(value: int, name: str) -> int:
+    """Validate that `value` is an integer and not a boolean."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an integer")
+    return value
+
+
 def sieve_primes(limit: int) -> list[int]:
     """Return all prime numbers <= limit using the Sieve of Eratosthenes."""
+    _require_int(limit, "limit")
     if limit < 2:
         return []
 
@@ -49,6 +57,7 @@ def sieve_primes(limit: int) -> list[int]:
 
 def is_armstrong(number: int) -> bool:
     """Check if a non-negative integer equals the sum of its digits^k."""
+    _require_int(number, "number")
     if number < 0:
         return False
     digits = [int(ch) for ch in str(number)]
@@ -58,6 +67,7 @@ def is_armstrong(number: int) -> bool:
 
 def fibonacci_sequence(count: int) -> list[int]:
     """Generate the first `count` Fibonacci numbers iteratively."""
+    _require_int(count, "count")
     if count < 0:
         raise ValueError("count cannot be negative")
     if count == 0:

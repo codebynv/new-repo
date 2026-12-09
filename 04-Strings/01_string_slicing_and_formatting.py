@@ -38,12 +38,18 @@ def count_vowels_consonants(text: str) -> tuple[int, int]:
 
 def mask_sensitive_tail(value: str, visible_chars: int = 4) -> str:
     """Mask all but the trailing `visible_chars` characters of a string."""
+    if not isinstance(value, str):
+        raise TypeError("value must be a string")
+    if isinstance(visible_chars, bool) or not isinstance(visible_chars, int):
+        raise TypeError("visible_chars must be an integer")
     if visible_chars < 0:
         raise ValueError("visible_chars cannot be negative")
     if len(value) <= visible_chars:
         return value
     masked_len = len(value) - visible_chars
-    return "*" * masked_len + value[-visible_chars:] if visible_chars else "*" * len(value)
+    if visible_chars == 0:
+        return "*" * len(value)
+    return "*" * masked_len + value[-visible_chars:]
 
 
 def main() -> None:
