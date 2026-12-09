@@ -4,8 +4,10 @@ Level: Beginner
 Author: Nirav Vala
 
 Sample Output:
-    parse_and_divide('20', '4') -> {'status': 'ok', 'result': 5.0, 'events': ['try', 'else', 'finally']}
-    parse_and_divide('20', '0') -> {'status': 'error', 'error': 'Cannot divide by zero', 'events': ['try', 'except', 'finally']}
+    parse_and_divide('20', '4')
+        -> {'status': 'ok', 'result': 5.0, 'events': ['try', 'else', 'finally']}
+    parse_and_divide('20', '0')
+        -> {'status': 'error', 'error': 'Cannot divide by zero', ...}
 """
 
 from typing import Any
