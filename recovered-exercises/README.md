@@ -13,9 +13,24 @@ dates.
     `2026-01-01` through `2026-08-01`.
   - Authentic personal study comments and notes written by Nirav Vala.
   - Verified not to duplicate files in any other GitHub repository.
-- **Excluded File**:
-  - `10_strings.py/01_string.py` (`2026-07-17 19:39:33`) was excluded because
-    its only difference from a 3-line template was a trailing stray `d`.
+- **Excluded Candidates (Extended Local Audit)**:
+  - `10_strings.py/01_string.py` (`2026-07-17 19:39:33`): excluded because its
+    only difference from a 3-line template was a trailing stray `d`.
+  - `07_operators/precedence.py` & `prectice que/two.py` (created `2026-06-26`,
+    modified `2026-10-04`): excluded due to ambiguous post-August modification
+    timestamps (exact June 26 byte state cannot be separated from October 4 edits).
+  - `30_Days_of_Python/02_Day_Variables_builtin_functions/variables.py`
+    (`2026-02-02`): third-party repository (`Asabeneh/30-Days-Of-Python`) with
+    only a single deleted leading blank line.
+  - `SKIILS/AI ML/LEC/Day - *.zip` (`2026-05-11`), `other/01 - Introduction.zip`,
+    and `C:\Users\Nirav\n8n-workflows` (`2026-01-20`): third-party course/repo
+    downloads, not personal Python exercises.
+
+## Verification Summary
+
+- **Syntax (`py_compile`)**: 42 / 42 recovered `.py` files compiled cleanly.
+- **Execution (`timeout=3s`)**: 29 non-interactive scripts passed with exit code
+  `0`; 13 interactive scripts using `input()` were skipped from execution.
 
 ## Recovered Commits by Verified Date
 
