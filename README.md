@@ -130,3 +130,13 @@ find . -name "*.py" -not -path "./.git/*" -exec python3 {} \;
 
 **Nirav Vala**
 GitHub: [@codebynv](https://github.com/codebynv)
+
+## Program execution and assertion review
+
+Before treating the practice collection as verified:
+
+- Run scripts from a clean terminal and confirm their documented invocation works.
+- Check that built-in assertions test meaningful expected values rather than only repeating the implementation.
+- Include edge cases for empty collections, repeated values, and invalid input where relevant.
+- Keep examples deterministic so the same command produces the same result.
+- Ensure scripts that create files write to a documented location and do not overwrite unrelated user data.
